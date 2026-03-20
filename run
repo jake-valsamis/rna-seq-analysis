@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# RNA-seq Tertiary Analysis Runner
+# Executes normalization, PCA, and differential expression analysis
+# Accepts App Panel parameters as named arguments
+
+echo "Starting RNA-seq tertiary analysis..."
+echo "======================================"
+
+# Check if counts file exists
+COUNTS_FILE="/data/counts/GSE154414_raw_counts_GRCh38.p13_NCBI.tsv.gz"
+if [ ! -f "$COUNTS_FILE" ]; then
+    echo "ERROR: Counts file not found at $COUNTS_FILE" >&2
+    exit 1
+fi
+
+# Run R analysis script with all parameters forwarded
+Rscript analysis.R "$@"
+
+echo "======================================"
+echo "Analysis completed successfully!"
